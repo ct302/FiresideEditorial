@@ -2351,6 +2351,18 @@
       "affiliateUrl": "https://www.amazon.com/s?k=Yule+log+kit&tag=YOUR-TAG-20",
       "affiliateLabel": "Shop Hearth Logs",
       "createdAt": "2026-11-27"
+    },
+    {
+      "category": "Evening Ritual",
+      "title": "The Hearth's Slow Brew: European Mulled Wine",
+      "slug": "the-hearths-slow-brew-european-mulled-wine",
+      "description": "A letter from Europe's winter hearths, where spiced wine simmers into memory and cold meets candlelight.",
+      "imageUrl": "/images/articles/the-hearths-slow-brew-european-mulled-wine.png",
+      "imageAlt": "Copper pot simmering spiced red wine beside a frosted window with orange peel and cinnamon sticks",
+      "ctaText": "Read the Ritual",
+      "affiliateUrl": "https://www.amazon.com/s?k=mulled+wine+spice+kit&tag=YOUR-TAG-20",
+      "affiliateLabel": "Shop Mulled Wine Spice Kit",
+      "createdAt": "2026-11-28"
     }
   ],
   "quote": {
