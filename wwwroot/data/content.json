@@ -2363,6 +2363,18 @@
       "affiliateUrl": "https://www.amazon.com/s?k=mulled+wine+spice+kit&tag=YOUR-TAG-20",
       "affiliateLabel": "Shop Mulled Wine Spice Kit",
       "createdAt": "2026-11-28"
+    },
+    {
+      "category": "Evening Ritual",
+      "title": "Six Winters in a Glass: European Mulled Wine, From Glögg to Glühwein",
+      "slug": "six-winters-in-a-glass-european-mulled-wine-from-glgg-to-glh",
+      "description": "A sensory tour of Europe’s oldest mulled wine traditions, from Swedish glögg to Italian vin brulé, perfect for quiet evenings by the fire.",
+      "imageUrl": "/images/articles/six-winters-in-a-glass-european-mulled-wine-from-glgg-to-glh.png",
+      "imageAlt": "A copper pot of steaming mulled wine with cinnamon sticks, star anise, and orange slices on a wooden table beside a knitted blanket",
+      "ctaText": "Read the Ritual",
+      "affiliateUrl": "https://www.amazon.com/s?k=mulled+wine+spices&tag=YOUR-TAG-20",
+      "affiliateLabel": "Shop Mulled Wine Spices",
+      "createdAt": "2026-11-29"
     }
   ],
   "quote": {
