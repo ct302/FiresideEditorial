@@ -2375,6 +2375,18 @@
       "affiliateUrl": "https://www.amazon.com/s?k=mulled+wine+spices&tag=YOUR-TAG-20",
       "affiliateLabel": "Shop Mulled Wine Spices",
       "createdAt": "2026-11-29"
+    },
+    {
+      "category": "Evening Ritual",
+      "title": "Spiced Warmth: Mulled Wine Across Europe",
+      "slug": "spiced-warmth-mulled-wine-across-europe",
+      "description": "Sip centuries‑old spiced wines, each region’s fragrant brew evoking cozy evenings and festive hearths in winter.",
+      "imageUrl": "/images/articles/spiced-warmth-mulled-wine-across-europe.png",
+      "imageAlt": "A rustic wooden table set with a steaming mug of mulled wine, cinnamon sticks, orange slices, and a candlelit backdrop.",
+      "ctaText": "Read the Ritual",
+      "affiliateUrl": "https://www.amazon.com/s?k=mulled+wine+spices&tag=YOUR-TAG-20",
+      "affiliateLabel": "Shop Spices",
+      "createdAt": "2026-11-30"
     }
   ],
   "quote": {
