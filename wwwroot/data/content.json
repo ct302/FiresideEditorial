@@ -2387,6 +2387,18 @@
       "affiliateUrl": "https://www.amazon.com/s?k=mulled+wine+spices&tag=YOUR-TAG-20",
       "affiliateLabel": "Shop Spices",
       "createdAt": "2026-11-30"
+    },
+    {
+      "category": "Heritage",
+      "title": "The Yule Log and the Warm Dark",
+      "slug": "the-yule-log-and-the-warm-dark-2026-12-02",
+      "description": "Carry the old magic of Yule logs and hearth fires through long winter nights, embers, and quiet stories.",
+      "imageUrl": "/images/articles/the-yule-log-and-the-warm-dark-2026-12-02.png",
+      "imageAlt": "Close-up of a glowing Yule log with pine needles and embers in a stone hearth.",
+      "ctaText": "Read the Ritual",
+      "affiliateUrl": "https://www.amazon.com/s?k=Yule+log+fireplace+starter&tag=YOUR-TAG-20",
+      "affiliateLabel": "Shop Fire Starters",
+      "createdAt": "2026-12-02"
     }
   ],
   "quote": {
