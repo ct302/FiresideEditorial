@@ -2399,6 +2399,18 @@
       "affiliateUrl": "https://www.amazon.com/s?k=Yule+log+fireplace+starter&tag=YOUR-TAG-20",
       "affiliateLabel": "Shop Fire Starters",
       "createdAt": "2026-12-02"
+    },
+    {
+      "category": "Evening Ritual",
+      "title": "The Long Simmer: Europe's Mulled Wine Map",
+      "slug": "the-long-simmer-europes-mulled-wine-map",
+      "description": "A steaming tour of Europe's spiced wine traditions — from Nordic glögg to Hungarian forralt bor — and the quiet magic of waiting.",
+      "imageUrl": "/images/articles/the-long-simmer-europes-mulled-wine-map.png",
+      "imageAlt": "A ceramic mug of mulled wine steaming beside cinnamon sticks, star anise, and orange peel on a wooden table",
+      "ctaText": "Read the Ritual",
+      "affiliateUrl": "https://www.amazon.com/s?k=ceramic+mugs+handled&tag=YOUR-TAG-20",
+      "affiliateLabel": "Shop Mugs",
+      "createdAt": "2026-12-03"
     }
   ],
   "quote": {
