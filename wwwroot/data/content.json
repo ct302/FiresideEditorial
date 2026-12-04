@@ -2411,6 +2411,18 @@
       "affiliateUrl": "https://www.amazon.com/s?k=ceramic+mugs+handled&tag=YOUR-TAG-20",
       "affiliateLabel": "Shop Mugs",
       "createdAt": "2026-12-03"
+    },
+    {
+      "category": "Heritage",
+      "title": "A Warming Map of Europe, Poured by the Ladle",
+      "slug": "a-warming-map-of-europe-poured-by-the-ladle",
+      "description": "From German Glühwein to Scandinavian glögg, trace the old recipes that turn a cold night golden.",
+      "imageUrl": "/images/articles/a-warming-map-of-europe-poured-by-the-ladle.png",
+      "imageAlt": "A steaming copper pot of ruby mulled wine with cinnamon sticks, star anise, and orange peel on a snowy windowsill",
+      "ctaText": "Read the Ritual",
+      "affiliateUrl": "https://www.amazon.com/s?k=cinnamon+sticks+star+anise+mulling+spices&tag=YOUR-TAG-20",
+      "affiliateLabel": "Shop Mulling Spices",
+      "createdAt": "2026-12-04"
     }
   ],
   "quote": {
