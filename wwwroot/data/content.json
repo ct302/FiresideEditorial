@@ -2423,6 +2423,18 @@
       "affiliateUrl": "https://www.amazon.com/s?k=cinnamon+sticks+star+anise+mulling+spices&tag=YOUR-TAG-20",
       "affiliateLabel": "Shop Mulling Spices",
       "createdAt": "2026-12-04"
+    },
+    {
+      "category": "Heritage",
+      "title": "Traditional Mulled Wine Recipes From Around Europe",
+      "slug": "traditional-mulled-wine-recipes-from-around-europe",
+      "description": "A spiced tour of Europe’s winter glasses, from Bavarian Glühwein to Baltic glögg and Spanish vin chaud",
+      "imageUrl": "/images/articles/traditional-mulled-wine-recipes-from-around-europe.png",
+      "imageAlt": "A steaming mug of mulled wine garnished with orange and cinnamon, set on a rustic wooden table against a winter window",
+      "ctaText": "Read the Ritual",
+      "affiliateUrl": "https://www.amazon.com/s?k=mulled+wine+spice+set&tag=YOUR-TAG-20",
+      "affiliateLabel": "Shop Spice Kit",
+      "createdAt": "2026-12-05"
     }
   ],
   "quote": {
