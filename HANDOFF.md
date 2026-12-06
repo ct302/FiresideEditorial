@@ -6,7 +6,7 @@
 
 A Christmas and winter traditions editorial magazine site. Q4-aligned content, monetized through stacked revenue streams (affiliate marketing → digital products → newsletter → display ads). Long-term goal: passive income, 1–2+ year horizon. Built in Blazor Web App (.NET 10) + SQLite/EF Core.
 
-**Live URL:** ~~https://firesideeditorial.azurewebsites.net~~ — **OFFLINE** (see Current phase)
+**Live URL:** https://firesideeditorial.azurewebsites.net (recreated 2026-12-06 on the free tier)
 **Repo:** https://github.com/ct302/FiresideEditorial (public, `master` branch)
 **Local path:** `C:\Users\heads\source\repos\FiresideEditorial`
 
@@ -16,7 +16,9 @@ A Christmas and winter traditions editorial magazine site. Q4-aligned content, m
 
 Audit found: the Azure app hostname no longer resolves (NXDOMAIN); every deploy since 2026-05-10 failed with "Site Disabled (403)", so the app was disabled and then apparently removed. Unconfirmed in Azure because the local `az` login expired — CT must run `az login` interactively. Meanwhile the article bot kept committing daily into a dead site and had produced 203 cards, mostly near-duplicates (40 mulled-wine, 33 Yule-log pieces) plus 2 junk `...` cards.
 
-Recovery phase 1 (done, see Changelog): bot paused, generator fixed, library curated to 28 articles, affiliate tag made configurable, published admin password removed. **Next: restore hosting** (CT decision: recreate on Azure F1 free, pay for B1, or move hosts).
+Recovery phase 1 (done, see Changelog): bot paused, generator fixed, library curated to 28 articles, affiliate tag made configurable, published admin password removed. Hosting restored 2026-12-06: the old "Azure subscription 1" no longer exists (SubscriptionNotFound); the site was recreated on F1 Free in the **DreamSpark** subscription (spending limit on). Bot re-enabled; end-to-end test run published, deployed and served a new article.
+
+**Next:** CT signs up for Amazon Associates → set `Affiliate__AmazonTag`; CT sets `Admin__Password` app setting; fact-check the 28 kept articles; real 404 status for unknown slugs; bump vulnerable SQLitePCLRaw; SEO meta/OG.
 
 Previously — Phase 6 (Deploy) ~95%: site was live on Azure F1 Free tier. Custom domain purchase deferred until CT is ready to upgrade to B1 Basic (~$13/mo) — F1 supports custom domain binding but **not** free managed SSL, so HTTPS on a custom domain requires the upgrade. Phase 7 (SEO/perf/a11y) and remaining revenue features (email drips, Advent countdown) still ahead.
 
@@ -76,9 +78,11 @@ Previously — Phase 6 (Deploy) ~95%: site was live on Azure F1 Free tier. Custo
 ## Azure resources
 
 - **Resource group:** `fireside-rg`
-- **App Service Plan:** `fireside-plan` — F1 Free, **Windows**, Central US (Linux F1 hits quota limits on new accounts)
+- **App Service Plan:** `fireside-plan` — F1 Free, **Windows**, **East US** (F1 quota is 0 in Central US on this subscription; resource group itself is Central US)
 - **Web App:** `firesideeditorial`
-- **Subscription:** `Azure subscription 1` (`headshotsvol7@outlook.com`)
+- **Subscription:** `DreamSpark` (`86c5d397-…`, spending limit On). Old `Azure subscription 1` is gone.
+- **Settings on the web app:** HTTPS only, web sockets on, 32-bit worker. F1 has no Always On (≈30s cold start after idle) and a daily CPU quota (site pauses until reset if exceeded).
+- **Login gotcha:** creating/updating resources requires MFA; if `az` returns AADSTS50076, run `az login --tenant fd803aa9-2ee0-43e2-a6f4-6af13f375d3a --use-device-code` with the `--claims-challenge` value from the error.
 - **Deploy workflow:** `.github/workflows/deploy.yml` — self-contained `win-x86` publish (F1 = 32-bit only) → `azure/webapps-deploy@v3`
 - **GitHub secrets set:** `AZURE_WEBAPP_PUBLISH_PROFILE`, `OPENROUTER_API_KEY`
 
@@ -140,7 +144,8 @@ All three are blocked on the same thing: domain purchase → account signups →
 
 ## Changelog
 
+- **2026-12-06 — Hosting restored + nav fix.** Recreated site on F1 (DreamSpark, East US), new publish profile in GitHub secret, bot re-enabled and verified end to end ("Gingerbread Houses…" article live). Nav bar: desktop links now appear from 1280px (hamburger below) in normal flow, absolutely centered only from 1536px, `whitespace-nowrap` on links — fixes links overlapping the logo between 1024 and ~1340px.
 - **2026-12-06 — Recovery phase 1 (Claude as owner).** Paused article workflow. Generator: topic pool moved to `scripts/topics.py` with seasonal windows + coverage detection (old slug check never matched AI titles → 40 mulled-wine repeats), output validation, factual guardrails in prompt, `topic` stored on cards, Mon/Wed/Fri schedule, explicit deploy dispatch. Library curated 203 → 28 (one best article per topic + 9 launch articles; removed 175 cards, 174 .md files, 173 images; dry-run plan kept outside repo). Fixed cassia "true cinnamon" error in the mulled-wine article. `JsonContentService` now sorts newest-first (homepage had been stuck on January articles). Amazon tag via config. Article CTA: replaced inaccurate "hand-selected by the editors" with the Amazon Associates disclosure. Removed published admin password.
 - **2026-06-08** — Fixed AI pipeline crash (non-JSON 200 from OpenRouter, run #77).
 
-**Last updated:** 2026-12-06 — Recovery phase 1. Site offline; hosting decision pending with CT.
+**Last updated:** 2026-12-06 — Site live again on F1; nav overlap fixed. Waiting on CT for Amazon tag + admin password.

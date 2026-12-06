@@ -8,17 +8,17 @@
             <span class="material-symbols-outlined text-2xl" style="color: #05472A;">park</span>
             <a href="/" class="font-headline font-bold text-2xl tracking-tight italic whitespace-nowrap" style="color: #05472A;">The Fireside Editorial</a>
         </div>
-        <div class="hidden lg:flex items-center justify-center gap-6 absolute left-1/2 -translate-x-1/2">
-            <a class="@NavClass("/") font-label text-sm uppercase tracking-widest hover:text-secondary transition-colors duration-300" href="/">Home</a>
-            <a class="@NavClass("/journal") font-label text-sm uppercase tracking-widest hover:text-secondary transition-colors duration-300" href="/journal">Journal</a>
-            <a class="@NavClass("/gift-guides") font-label text-sm uppercase tracking-widest hover:text-secondary transition-colors duration-300" href="/gift-guides">Gift Guides</a>
-            <a class="@NavClass("/recipes") font-label text-sm uppercase tracking-widest hover:text-secondary transition-colors duration-300" href="/recipes">Recipes</a>
-            <a class="@NavClass("/shop") font-label text-sm uppercase tracking-widest hover:text-secondary transition-colors duration-300" href="/shop">Shop</a>
-            <a class="@NavClass("/about") font-label text-sm uppercase tracking-widest hover:text-secondary transition-colors duration-300" href="/about">Our Story</a>
+        <div class="hidden xl:flex flex-1 items-center justify-center gap-6 px-8 2xl:flex-none 2xl:px-0 2xl:absolute 2xl:left-1/2 2xl:-translate-x-1/2">
+            <a class="@NavClass("/") font-label text-sm uppercase tracking-widest whitespace-nowrap hover:text-secondary transition-colors duration-300" href="/">Home</a>
+            <a class="@NavClass("/journal") font-label text-sm uppercase tracking-widest whitespace-nowrap hover:text-secondary transition-colors duration-300" href="/journal">Journal</a>
+            <a class="@NavClass("/gift-guides") font-label text-sm uppercase tracking-widest whitespace-nowrap hover:text-secondary transition-colors duration-300" href="/gift-guides">Gift Guides</a>
+            <a class="@NavClass("/recipes") font-label text-sm uppercase tracking-widest whitespace-nowrap hover:text-secondary transition-colors duration-300" href="/recipes">Recipes</a>
+            <a class="@NavClass("/shop") font-label text-sm uppercase tracking-widest whitespace-nowrap hover:text-secondary transition-colors duration-300" href="/shop">Shop</a>
+            <a class="@NavClass("/about") font-label text-sm uppercase tracking-widest whitespace-nowrap hover:text-secondary transition-colors duration-300" href="/about">Our Story</a>
         </div>
         <div class="flex items-center gap-4 shrink-0">
-            <button @onclick="Search.Open" class="material-symbols-outlined scale-95 active:scale-90 transition-transform hidden lg:block" style="color: #05472A;">search</button>
-            <button class="material-symbols-outlined lg:hidden text-2xl active:scale-90 transition-transform" style="color: #05472A;" @onclick="ToggleMobile">
+            <button @onclick="Search.Open" class="material-symbols-outlined scale-95 active:scale-90 transition-transform hidden xl:block" style="color: #05472A;">search</button>
+            <button class="material-symbols-outlined xl:hidden text-2xl active:scale-90 transition-transform" style="color: #05472A;" @onclick="ToggleMobile">
                 @(_mobileOpen ? "close" : "menu")
             </button>
         </div>
@@ -27,7 +27,7 @@
 
 @if (_mobileOpen)
 {
-    <div class="fixed inset-0 z-40 bg-background/98 backdrop-blur-lg flex flex-col items-center justify-center gap-8 lg:hidden animate-fade-in">
+    <div class="fixed inset-0 z-40 bg-background/98 backdrop-blur-lg flex flex-col items-center justify-center gap-8 xl:hidden animate-fade-in">
         <a class="@MobileNavClass("/") font-headline text-2xl tracking-wide" href="/" @onclick="CloseMobile">Home</a>
         <a class="@MobileNavClass("/journal") font-headline text-2xl tracking-wide hover:text-secondary transition-colors" href="/journal" @onclick="CloseMobile">Journal</a>
         <a class="@MobileNavClass("/gift-guides") font-headline text-2xl tracking-wide hover:text-secondary transition-colors" href="/gift-guides" @onclick="CloseMobile">Gift Guides</a>
