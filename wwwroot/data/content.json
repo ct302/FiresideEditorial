@@ -335,6 +335,19 @@
       "affiliateUrl": "https://www.amazon.com/s?k=yule+log+firewood&tag=YOUR-TAG-20",
       "affiliateLabel": "Shop Firewood",
       "createdAt": "2026-10-18"
+    },
+    {
+      "category": "Heritage",
+      "title": "Gingerbread Houses: The Family Tradition That Builds Us",
+      "slug": "gingerbread-houses-the-family-tradition-that-builds-us",
+      "description": "A sensory look at how gingerbread house building passes family stories, skills, and warmth from one December to the next.",
+      "imageUrl": "/images/articles/gingerbread-houses-the-family-tradition-that-builds-us.png",
+      "imageAlt": "A close-up of hands shaping gingerbread walls, with a family gathered around a decorated house.",
+      "ctaText": "Read the Ritual",
+      "affiliateUrl": "https://www.amazon.com/s?k=gingerbread+house+building+supplies&tag=YOUR-TAG-20",
+      "affiliateLabel": "Shop Craft Supplies",
+      "createdAt": "2026-12-06",
+      "topic": "Gingerbread house building as a family tradition"
     }
   ],
   "quote": {
