@@ -7,3 +7,4 @@ appsettings.Development.json
 fireside.db
 fireside.db-shm
 fireside.db-wal
+__pycache__/

@@ -6,15 +6,19 @@
 
 A Christmas and winter traditions editorial magazine site. Q4-aligned content, monetized through stacked revenue streams (affiliate marketing → digital products → newsletter → display ads). Long-term goal: passive income, 1–2+ year horizon. Built in Blazor Web App (.NET 10) + SQLite/EF Core.
 
-**Live URL:** https://firesideeditorial.azurewebsites.net
+**Live URL:** ~~https://firesideeditorial.azurewebsites.net~~ — **OFFLINE** (see Current phase)
 **Repo:** https://github.com/ct302/FiresideEditorial (public, `master` branch)
 **Local path:** `C:\Users\heads\source\repos\FiresideEditorial`
 
 ## Current phase
 
-**Phase 6 (Deploy) — ~95% complete, intentionally paused.**
+**Recovery (2026-12-06).** Claude now acts as senior web manager / owner of the site (CT's standing assignment).
 
-Site is live on Azure F1 Free tier. Custom domain purchase deferred until CT is ready to upgrade to B1 Basic (~$13/mo) — F1 supports custom domain binding but **not** free managed SSL, so HTTPS on a custom domain requires the upgrade. Phase 7 (SEO/perf/a11y) and remaining revenue features (email drips, Advent countdown) still ahead.
+Audit found: the Azure app hostname no longer resolves (NXDOMAIN); every deploy since 2026-05-10 failed with "Site Disabled (403)", so the app was disabled and then apparently removed. Unconfirmed in Azure because the local `az` login expired — CT must run `az login` interactively. Meanwhile the article bot kept committing daily into a dead site and had produced 203 cards, mostly near-duplicates (40 mulled-wine, 33 Yule-log pieces) plus 2 junk `...` cards.
+
+Recovery phase 1 (done, see Changelog): bot paused, generator fixed, library curated to 28 articles, affiliate tag made configurable, published admin password removed. **Next: restore hosting** (CT decision: recreate on Azure F1 free, pay for B1, or move hosts).
+
+Previously — Phase 6 (Deploy) ~95%: site was live on Azure F1 Free tier. Custom domain purchase deferred until CT is ready to upgrade to B1 Basic (~$13/mo) — F1 supports custom domain binding but **not** free managed SSL, so HTTPS on a custom domain requires the upgrade. Phase 7 (SEO/perf/a11y) and remaining revenue features (email drips, Advent countdown) still ahead.
 
 ## What's deployed and working on Azure
 
@@ -48,7 +52,8 @@ Site is live on Azure F1 Free tier. Custom domain purchase deferred until CT is 
 - `IContentService` → `JsonContentService` (Azure) or `EfContentService` (local). Both implement `GetCardsAsync`, `GetCardBySlugAsync`, `SearchAsync`, `SubmitTraditionAsync`.
 - `IGiftGuideService`, `IRecipeService`, `IShopService` — JSON-backed singletons.
 - `INewsletterService` → `ButtondownNewsletterService` (HTTP).
-- `AdminAuthService` — cookie auth, `admin` / `fireside2026`, 8-hour sessions, `/admin` route.
+- `AdminAuthService` — cookie auth, 8-hour sessions, `/admin` route. **No default password** (the old one was public in this repo); set `Admin:Password` via user-secrets locally or Azure app setting `Admin__Password`. Unset = admin login disabled.
+- `AffiliateLinks` — content files keep the placeholder `YOUR-TAG-20`; the JSON services swap in `Affiliate:AmazonTag` (Azure app setting `Affiliate__AmazonTag`) at load. `EfContentService` does not apply it yet — wire it in before swapping back to EF.
 
 **Design tokens:** Primary `#002f19` (forest green), Secondary `#b51a1b` (Christmas red), Background `#fff8ef` (warm cream). Noto Serif headlines, Plus Jakarta Sans body. Form focus rings use secondary (red). Footer tree icon uses sage `#7ab590`.
 
@@ -62,7 +67,11 @@ Site is live on Azure F1 Free tier. Custom domain purchase deferred until CT is 
 - **Image fallback (hardened):** If image generation returns empty, retries once after 5s; if still fails, `get_fallback_image()` reuses a random existing PNG from `wwwroot/images/articles/` instead of an external URL. Logs `IMAGE FALLBACK USED:` line on failure.
 - **Non-JSON 200 guard (Jun 8 fix):** `call_openrouter` previously only caught `HTTPError`. OpenRouter can return HTTP 200 with a malformed/empty/HTML body (seen after a 429+retry), which crashed `json.loads` with `JSONDecodeError` and killed the run before the fallback chain could try the next model. Now the `json.loads` is wrapped: a non-JSON 200 is logged and treated as a model failure, falling through to the next model. (Run #77, 2026-06-08.)
 - **DbSeeder:** Incremental slug-based sync (NOT empty-only guard) — runs on local startup to keep DB in sync with `content.json`.
-- **Status:** 20 articles total (9 original + 11 AI-generated). Pipeline running cleanly since Mar 31.
+- **Status (2026-12-06):** 28 articles (9 hand-written launch + 19 AI, one per topic). Workflow **disabled** pending hosting; re-enable with `gh workflow enable generate-article.yml`.
+- **Topics:** `scripts/topics.py` — seasonal windows (christmas Oct 1–Dec 20, winter Nov–Feb, newyear Dec 26–Jan 31). A topic is used if a card stores it in `"topic"` or any of its `keys` appears in a card title/slug. Pool exhausted → script exits cleanly without writing (expected Mar–Sep; this is a Q4 site). Top up the pool, never let the model freewheel.
+- **Validation:** `validate_article()` rejects short (<350 words), truncated, placeholder or `...` output; the run fails visibly instead of publishing junk.
+- **Schedule:** Mon/Wed/Fri 08:00 UTC. After pushing, the job runs `gh workflow run deploy.yml` — pushes made with `GITHUB_TOKEN` never trigger the deploy's push trigger (that's why bot articles never deployed even when Azure was up).
+- **Prompt guardrail:** no invented prices, stats, specs, brand claims or uncertain dates.
 
 ## Azure resources
 
@@ -75,7 +84,7 @@ Site is live on Azure F1 Free tier. Custom domain purchase deferred until CT is 
 
 ## Active placeholders (need replacing before launch)
 
-- `YOUR-TAG-20` — Amazon Associates tracking tag, throughout `content.json`
+- `YOUR-TAG-20` — Amazon Associates tracking tag. Now one config value (`Affiliate__AmazonTag`); content files keep the placeholder on purpose
 - `YOUR-PRODUCT-ID` — Gumroad product ID, in shop integration
 - Buttondown API key — newsletter sends won't actually go through until set
 
@@ -129,4 +138,9 @@ All three are blocked on the same thing: domain purchase → account signups →
 
 ---
 
-**Last updated:** 2026-06-08 — Fixed AI pipeline crash (non-JSON 200 from OpenRouter, run #77). Site still live on F1, paused before B1 upgrade.
+## Changelog
+
+- **2026-12-06 — Recovery phase 1 (Claude as owner).** Paused article workflow. Generator: topic pool moved to `scripts/topics.py` with seasonal windows + coverage detection (old slug check never matched AI titles → 40 mulled-wine repeats), output validation, factual guardrails in prompt, `topic` stored on cards, Mon/Wed/Fri schedule, explicit deploy dispatch. Library curated 203 → 28 (one best article per topic + 9 launch articles; removed 175 cards, 174 .md files, 173 images; dry-run plan kept outside repo). Fixed cassia "true cinnamon" error in the mulled-wine article. `JsonContentService` now sorts newest-first (homepage had been stuck on January articles). Amazon tag via config. Article CTA: replaced inaccurate "hand-selected by the editors" with the Amazon Associates disclosure. Removed published admin password.
+- **2026-06-08** — Fixed AI pipeline crash (non-JSON 200 from OpenRouter, run #77).
+
+**Last updated:** 2026-12-06 — Recovery phase 1. Site offline; hosting decision pending with CT.

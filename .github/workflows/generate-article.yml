@@ -2,12 +2,13 @@ name: Generate Daily Article
 
 on:
   schedule:
-    # Runs at 8 AM UTC every day (3 AM EST)
-    - cron: '0 8 * * *'
+    # 8 AM UTC (3 AM EST) Mon/Wed/Fri - fewer, better articles beat daily volume
+    - cron: '0 8 * * 1,3,5'
   workflow_dispatch: # Allow manual trigger from GitHub UI
 
 permissions:
   contents: write
+  actions: write   # lets this job start the deploy workflow (see last step)
 
 jobs:
   generate:
@@ -27,16 +28,28 @@ jobs:
         env:
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           OPENROUTER_MODEL: ${{ vars.OPENROUTER_MODEL || 'openrouter/free' }}
-          AMAZON_TAG: ${{ vars.AMAZON_TAG || 'YOUR-TAG-20' }}
         run: python scripts/generate_article.py
 
       - name: Commit and push
+        id: commit
         run: |
           git config user.name "Fireside Bot"
           git config user.email "bot@firesideeditorial.com"
           git add wwwroot/data/articles/ wwwroot/data/content.json wwwroot/images/articles/
           # Only commit if there are changes
-          git diff --cached --quiet || (
-            git commit -m "Auto: new article $(date +%Y-%m-%d)" &&
+          if git diff --cached --quiet; then
+            echo "pushed=false" >> "$GITHUB_OUTPUT"
+          else
+            git commit -m "Auto: new article $(date +%Y-%m-%d)"
             git push
-          )
+            echo "pushed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      # Pushes made with GITHUB_TOKEN never trigger other workflows, so the deploy
+      # workflow's push trigger never fired for bot articles. workflow_dispatch is the
+      # documented exception, so start the deploy explicitly.
+      - name: Deploy the new article
+        if: steps.commit.outputs.pushed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run deploy.yml --ref master

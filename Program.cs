@@ -17,6 +17,8 @@ builder.Services.AddDbContext<AppDbContext>(options =>
 
 // NOTE: Using JsonContentService instead of EfContentService — Azure F1 free tier
 // has issues loading SQLite native libs. Swap back to EfContentService when on B1+.
+// (EfContentService does not apply AffiliateLinks yet — wire it in before swapping.)
+builder.Services.AddSingleton<AffiliateLinks>();
 builder.Services.AddScoped<IContentService, JsonContentService>();
 builder.Services.AddScoped<SearchState>();
 builder.Services.AddScoped<INewsletterService, ButtondownNewsletterService>();

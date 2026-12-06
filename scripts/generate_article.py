@@ -30,33 +30,8 @@ MODEL = MODEL_FALLBACKS[0]  # default for logging
 
 IMAGES_DIR = REPO_ROOT / "wwwroot" / "images" / "articles"
 
-# Seasonal topic pools — the AI picks from these or riffs on them
-TOPIC_POOLS = {
-    "winter": [
-        "The art of writing handwritten Christmas cards",
-        "How to host a cookie decorating party",
-        "Candle-making for the holiday table",
-        "The history of Christmas crackers",
-        "Building a winter reading nook",
-        "Traditional mulled wine recipes from around Europe",
-        "The magic of a winter morning walk",
-        "Creating an heirloom advent calendar",
-        "The lost art of Christmas letter writing",
-        "How to throw a solstice gathering",
-        "Preserving family recipes for future generations",
-        "The perfect Christmas movie marathon playlist",
-        "Making your own Christmas potpourri",
-        "The tradition of Yule logs and hearth fires",
-        "Winter foraging: pine, rosemary, and juniper",
-        "How to start a holiday journaling practice",
-        "The joy of secret Santa: a history",
-        "Handmade gift wrapping techniques",
-        "Creating a Christmas morning playlist",
-        "The art of the holiday cheese board",
-        "Snow globe collecting as a family tradition",
-        "Planning a Boxing Day countryside walk",
-    ],
-}
+# Topic pool lives in topics.py (seasonal windows + "already covered" detection)
+from topics import available_topics
 
 CATEGORIES = [
     "The Bakery", "Evening Ritual", "Craft & Care", "The Forest",
@@ -85,6 +60,10 @@ SYSTEM_PROMPT = """You are the voice of The Fireside Editorial — a warm, liter
 - Articles are 400-600 words with 2-3 markdown ## subheadings
 - Include one > blockquote somewhere in the article
 - End with a reflective closing thought, never a call-to-action
+- Never invent facts: no prices, statistics, survey numbers, product specs, brand claims or
+  precise historical dates unless you are certain they are true. When unsure, write around it.
+- For gift and buying topics, describe kinds of things to look for (materials, craftsmanship,
+  how it will be used) rather than naming specific products or retailers
 
 You output ONLY a JSON object (no markdown fences, no preamble) with these exact keys:
 {
@@ -111,15 +90,44 @@ def slugify(title: str) -> str:
     return slug[:60]
 
 
+def load_cards() -> list:
+    with open(CONTENT_JSON, "r", encoding="utf-8") as f:
+        return json.load(f)["cards"]
+
+
 def pick_topic():
-    existing = get_existing_slugs()
-    pool = TOPIC_POOLS.get("winter", [])
-    # Filter out topics whose slugified version already exists
-    available = [t for t in pool if slugify(t) not in existing]
-    if available:
-        return random.choice(available)
-    # If all pool topics used, ask AI to come up with one
-    return "Write about a unique Christmas or winter tradition not commonly covered"
+    """Pick an in-season topic that no existing card covers. None if the pool is exhausted."""
+    available = available_topics(load_cards(), datetime.date.today())
+    if not available:
+        return None
+    return random.choice(available)["topic"]
+
+
+MIN_WORDS = 350
+PLACEHOLDER_MARKERS = ["being regenerated", "check back soon", "lorem ipsum"]
+
+
+def validate_article(article: dict, slug: str) -> list:
+    """Return a list of problems; empty means publishable. Junk never reaches the site."""
+    problems = []
+    title = (article.get("title") or "").strip()
+    body = (article.get("markdown") or "").strip()
+    if len(title) < 10 or not re.search(r"[A-Za-z]{3}", title):
+        problems.append(f"title unusable: {title!r}")
+    if not slug:
+        problems.append("empty slug")
+    words = len(body.split())
+    if words < MIN_WORDS:
+        problems.append(f"body too short ({words} words, need {MIN_WORDS})")
+    if any(m in body.lower() for m in PLACEHOLDER_MARKERS):
+        problems.append("body contains placeholder text")
+    if body and body[-1] not in ".!?\"'*)”’":
+        problems.append("body looks truncated (no closing punctuation)")
+    for key in ("description", "imageAlt"):
+        v = (article.get(key) or "").strip()
+        if len(v) < 10 or v == "...":
+            problems.append(f"{key} unusable: {v!r}")
+    return problems
 
 
 def call_openrouter(topic: str) -> dict:
@@ -409,6 +417,9 @@ def main():
     print(f"  Date:  {datetime.date.today()}")
 
     topic = pick_topic()
+    if topic is None:
+        print("  No in-season topics left in scripts/topics.py - nothing to write. Add topics to resume.")
+        return
     print(f"  Topic: {topic}")
 
     article = call_openrouter(topic)
@@ -422,6 +433,13 @@ def main():
     if slug in existing:
         slug = f"{slug}-{datetime.date.today().isoformat()}"
         print(f"  Slug collision, using: {slug}")
+
+    problems = validate_article(article, slug)
+    if problems:
+        print("REJECTED - article not published:", file=sys.stderr)
+        for p in problems:
+            print(f"  - {p}", file=sys.stderr)
+        sys.exit(1)
 
     # Write the markdown article
     md_path = ARTICLES_DIR / f"{slug}.md"
@@ -440,7 +458,8 @@ def main():
         image_url = generate_image(title, image_alt, slug)
 
     # Build the card entry for content.json
-    amazon_tag = os.environ.get("AMAZON_TAG", "YOUR-TAG-20")
+    # Placeholder on purpose: the site swaps in the real tag from config (Affiliate:AmazonTag)
+    amazon_tag = "YOUR-TAG-20"
     search_term = article.get("affiliateSearch", title.lower())
     search_encoded = urllib.parse.quote_plus(search_term) if hasattr(urllib, 'parse') else search_term.replace(" ", "+")
 
@@ -455,6 +474,7 @@ def main():
         "affiliateUrl": f"https://www.amazon.com/s?k={search_encoded}&tag={amazon_tag}",
         "affiliateLabel": article.get("affiliateLabel", "Shop Related"),
         "createdAt": datetime.date.today().isoformat(),
+        "topic": topic,
     }
 
     update_content_json(card)

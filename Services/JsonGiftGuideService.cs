@@ -6,17 +6,18 @@ namespace FiresideEditorial.Services;
 public class JsonGiftGuideService : IGiftGuideService
 {
     private readonly IWebHostEnvironment _env;
+    private readonly AffiliateLinks _links;
     private List<GiftGuide>? _cache;
     private static readonly JsonSerializerOptions JsonOpts = new() { PropertyNameCaseInsensitive = true };
 
-    public JsonGiftGuideService(IWebHostEnvironment env) => _env = env;
+    public JsonGiftGuideService(IWebHostEnvironment env, AffiliateLinks links) => (_env, _links) = (env, links);
 
     private async Task<List<GiftGuide>> LoadAsync()
     {
         if (_cache is not null) return _cache;
         var path = Path.Combine(_env.WebRootPath, "data", "gift-guides.json");
         if (!File.Exists(path)) return _cache = [];
-        var json = await File.ReadAllTextAsync(path);
+        var json = _links.Apply(await File.ReadAllTextAsync(path));
         _cache = JsonSerializer.Deserialize<List<GiftGuide>>(json, JsonOpts) ?? [];
         return _cache;
     }

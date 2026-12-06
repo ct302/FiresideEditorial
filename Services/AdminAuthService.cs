@@ -15,8 +15,12 @@ public class AdminAuthService
 
     public bool ValidateCredentials(string username, string password)
     {
+        // No default password: the old one was published in this public repo. Set
+        // Admin:Password via user-secrets locally or the Azure app setting Admin__Password.
+        // Unset means admin login is disabled.
         var adminUser = _config["Admin:Username"] ?? "admin";
-        var adminPass = _config["Admin:Password"] ?? "fireside2026";
+        var adminPass = _config["Admin:Password"];
+        if (string.IsNullOrEmpty(adminPass)) return false;
         return username == adminUser && password == adminPass;
     }
 

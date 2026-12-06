@@ -7,15 +7,17 @@ namespace FiresideEditorial.Services;
 public class JsonContentService : IContentService
 {
     private readonly IWebHostEnvironment _env;
+    private readonly AffiliateLinks _links;
     private readonly MarkdownPipeline _mdPipeline;
     private readonly JsonSerializerOptions _jsonOptions = new()
     {
         PropertyNameCaseInsensitive = true
     };
 
-    public JsonContentService(IWebHostEnvironment env)
+    public JsonContentService(IWebHostEnvironment env, AffiliateLinks links)
     {
         _env = env;
+        _links = links;
         _mdPipeline = new MarkdownPipelineBuilder()
             .UseAdvancedExtensions()
             .Build();
@@ -24,9 +26,11 @@ public class JsonContentService : IContentService
     public async Task<List<EditorialCardModel>> GetCardsAsync()
     {
         var path = Path.Combine(_env.WebRootPath, "data", "content.json");
-        var json = await File.ReadAllTextAsync(path);
+        var json = _links.Apply(await File.ReadAllTextAsync(path));
         var content = JsonSerializer.Deserialize<ContentFile>(json, _jsonOptions);
-        return content?.Cards ?? [];
+        // Newest first, matching EfContentService (file order is oldest first, so the
+        // homepage's top 9 used to be stuck on the January launch articles)
+        return (content?.Cards ?? []).OrderByDescending(c => c.CreatedAt).ToList();
     }
 
     public async Task<List<EditorialCardModel>> GetCardsAsync(int take)
