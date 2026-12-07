@@ -348,6 +348,19 @@
       "affiliateLabel": "Shop Craft Supplies",
       "createdAt": "2026-12-06",
       "topic": "Gingerbread house building as a family tradition"
+    },
+    {
+      "category": "Heritage",
+      "title": "The Gift That Remembers: Heirlooms for Grandparents",
+      "slug": "the-gift-that-remembers-heirlooms-for-grandparents",
+      "description": "How to choose gifts for grandparents that carry memory forward—objects meant to be held, used, and passed down.",
+      "imageUrl": "/images/articles/the-gift-that-remembers-heirlooms-for-grandparents.png",
+      "imageAlt": "A pair of weathered hands holding an open photo album beside a woolen throw and a ceramic mug on a wooden table.",
+      "ctaText": "Explore the Craft",
+      "affiliateUrl": "https://www.amazon.com/s?k=handmade+heirloom+gifts+grandparents&tag=YOUR-TAG-20",
+      "affiliateLabel": "Shop Heirloom Gifts",
+      "createdAt": "2026-12-07",
+      "topic": "Gifts for grandparents that become heirlooms"
     }
   ],
   "quote": {
