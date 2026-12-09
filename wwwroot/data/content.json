@@ -361,6 +361,19 @@
       "affiliateLabel": "Shop Heirloom Gifts",
       "createdAt": "2026-12-07",
       "topic": "Gifts for grandparents that become heirlooms"
+    },
+    {
+      "category": "Evening Ritual",
+      "title": "The Quiet Chemistry of Christmas Eve",
+      "slug": "the-quiet-chemistry-of-christmas-eve",
+      "description": "A gentle tour of how the world keeps vigil on the night before Christmas, from candlelit windows to shoes by the hearth.",
+      "imageUrl": "/images/articles/the-quiet-chemistry-of-christmas-eve.png",
+      "imageAlt": "A windowsill glowing with candlelight, frost on the glass, and a pair of small boots waiting by the hearth",
+      "ctaText": "Read the Ritual",
+      "affiliateUrl": "https://www.amazon.com/s?k=beeswax+candles+holiday&tag=YOUR-TAG-20",
+      "affiliateLabel": "Shop Beeswax Candles",
+      "createdAt": "2026-12-09",
+      "topic": "Christmas Eve traditions from around the world"
     }
   ],
   "quote": {
