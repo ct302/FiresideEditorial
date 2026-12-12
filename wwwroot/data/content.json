@@ -374,6 +374,19 @@
       "affiliateLabel": "Shop Beeswax Candles",
       "createdAt": "2026-12-09",
       "topic": "Christmas Eve traditions from around the world"
+    },
+    {
+      "category": "The Bakery",
+      "title": "A Christmas Morning Breakfast Worth Waking Up For",
+      "slug": "a-christmas-morning-breakfast-worth-waking-up-for",
+      "description": "The quiet ritual of a slow Christmas breakfast — steam rising, butter melting, the day unfolding.",
+      "imageUrl": "/images/articles/a-christmas-morning-breakfast-worth-waking-up-for.png",
+      "imageAlt": "A wooden table holds a steaming cast-iron skillet, golden pastries on a cooling rack, and mugs of tea beside a candle",
+      "ctaText": "Read the Ritual",
+      "affiliateUrl": "https://www.amazon.com/s?k=cast+iron+skillet+baking&tag=YOUR-TAG-20",
+      "affiliateLabel": "Shop Bakeware",
+      "createdAt": "2026-12-12",
+      "topic": "A Christmas morning breakfast worth waking up for"
     }
   ],
   "quote": {
