@@ -387,6 +387,19 @@
       "affiliateLabel": "Shop Bakeware",
       "createdAt": "2026-12-12",
       "topic": "A Christmas morning breakfast worth waking up for"
+    },
+    {
+      "category": "Nostalgia",
+      "title": "Setting a Christmas Dinner Table: Linens, Candles and Greenery",
+      "slug": "setting-a-christmas-dinner-table-linens-candles-and-greenery",
+      "description": "A gentle guide to layering linen, flame and greenery for a Christmas table that feels warm, gathered and remembered.",
+      "imageUrl": "/images/articles/setting-a-christmas-dinner-table-linens-candles-and-greenery.png",
+      "imageAlt": "A Christmas dinner table dressed with linen, candles and evergreen greenery.",
+      "ctaText": "Read the Ritual",
+      "affiliateUrl": "https://www.amazon.com/s?k=linens+candles+greenery&tag=YOUR-TAG-20",
+      "affiliateLabel": "Shop Linens",
+      "createdAt": "2026-12-15",
+      "topic": "Setting a Christmas dinner table: linens, candles and greenery"
     }
   ],
   "quote": {
