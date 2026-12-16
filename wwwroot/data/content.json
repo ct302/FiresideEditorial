@@ -400,6 +400,19 @@
       "affiliateLabel": "Shop Linens",
       "createdAt": "2026-12-15",
       "topic": "Setting a Christmas dinner table: linens, candles and greenery"
+    },
+    {
+      "category": "Leisure",
+      "title": "For the One Who Reads by Lamplight",
+      "slug": "for-the-one-who-reads-by-lamplight",
+      "description": "Gifts that honor the quiet ritual of reading — warm blankets, lamplight, and small comforts that make a reading chair feel like home.",
+      "imageUrl": "/images/articles/for-the-one-who-reads-by-lamplight.png",
+      "imageAlt": "A worn armchair beside a honey-colored lamp, a chunky knit throw draped over one arm, an open book resting face-down on the cushion",
+      "ctaText": "Unwrap the Warmth",
+      "affiliateUrl": "https://www.amazon.com/s?k=cozy+reading+gifts&tag=YOUR-TAG-20",
+      "affiliateLabel": "Shop Reading Comforts",
+      "createdAt": "2026-12-16",
+      "topic": "Cozy gifts for the reader in your life"
     }
   ],
   "quote": {
