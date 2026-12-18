@@ -413,6 +413,19 @@
       "affiliateLabel": "Shop Reading Comforts",
       "createdAt": "2026-12-16",
       "topic": "Cozy gifts for the reader in your life"
+    },
+    {
+      "category": "Harmony",
+      "title": "The Quiet Curation of Christmas Morning",
+      "slug": "the-quiet-curation-of-christmas-morning",
+      "description": "How to choose music that cradles the hush of Christmas morning, from first light to unwrapping.",
+      "imageUrl": "/images/articles/the-quiet-curation-of-christmas-morning.png",
+      "imageAlt": "A wooden sideboard with a vintage record player, a steaming mug, and sunlight pooling on a rug beside wrapped gifts.",
+      "ctaText": "Build the Playlist",
+      "affiliateUrl": "https://www.amazon.com/s?k=wireless+speaker+home+audio&tag=YOUR-TAG-20",
+      "affiliateLabel": "Shop Audio Equipment",
+      "createdAt": "2026-12-18",
+      "topic": "Creating a Christmas morning playlist"
     }
   ],
   "quote": {
