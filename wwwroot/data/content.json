@@ -426,6 +426,19 @@
       "affiliateLabel": "Shop Audio Equipment",
       "createdAt": "2026-12-18",
       "topic": "Creating a Christmas morning playlist"
+    },
+    {
+      "category": "Craft & Care",
+      "title": "Knitting Your First Winter Scarf",
+      "slug": "knitting-your-first-winter-scarf",
+      "description": "A gentle guide to casting on, choosing yarn, and finishing a winter scarf for cold walks and quiet evenings.",
+      "imageUrl": "/images/articles/knitting-your-first-winter-scarf.png",
+      "imageAlt": "A pair of hands holding a half-finished knitted winter scarf with soft yarn and cold window light.",
+      "ctaText": "Begin the Scarf",
+      "affiliateUrl": "https://www.amazon.com/s?k=yarn+knitting+needles+winter&tag=YOUR-TAG-20",
+      "affiliateLabel": "Shop Knitting Yarn",
+      "createdAt": "2026-12-21",
+      "topic": "Knitting your first winter scarf"
     }
   ],
   "quote": {
