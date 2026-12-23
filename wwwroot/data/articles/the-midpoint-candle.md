@@ -1,0 +1,15 @@
+## The Midpoint Candle
+
+There is a specific quality to February light—lower, longer, as if the sun is testing the horizon before committing to a longer stay. Candlemas, observed on the second day of the month, sits precisely at the winter's midpoint—it is neither the depth of mid-winter nor the first whisper of spring, but the in-between space where tradition and observation meet. The year has not yet decided which way to lean, and so the light remains tentative, hesitant, like a breath held just a moment too long. The sky often holds a bruised purple hue just before dawn, and the world outside waits in stillness while the interior hums with quiet activity.
+
+In many households, the day begins with the soft task of airing out the heavy wools and shaking out the rugs that have borne the weight of December's closeness. The house settles differently after the festivities have quieted. I often notice how the air carries the faint scent of melted snow and warmed stone, and somewhere, a kettle whistles on a stove that has been tended low through the night. The clink of a spoon against a ceramic mug, the steam rising in lazy spirals, smells of tea and the barest hint of lemon—small comforts that accumulate into the feeling of a day turning.
+
+The blessed candle is more than symbol. It is often made of beeswax, pale and golden, with a honeyed fragrance that seems to rise from the very combs it once sealed. Or it may be tallow, darker, with a quieter, more animal-smoke scent that speaks to hearths of earlier centuries. Either is carried from room to room, flame leading the way, while the rest of the house still holds the dim glow of dawn. It is a practice of walking, of noticing which corners have grown coldest, which windows still catch the sun's reluctant warmth. The flame flickers against glass, casts moving shadows on wood grain, and for a moment the house feels held in amber. The wick, often trimmed short to keep the flame steady, curls at the edge, and the pool of melted wax spreads slowly across the holder, cooling into a fragile crust that crumbles at the touch.
+
+> We do not light the candle because the dark has vanished, but because we choose to see it together.
+
+## The House Remembers
+
+After the candle’s circuit, the Christmas greenery that has softened the house since Advent is carefully folded. Holly leaves are tucked away, their edges crisp from the winter air, and ivy vines coiled tight, their deep green now muted by time. The wreath that once hung above the mantle is packed into its box, its berries dimmed but its shape remembered. There is a quiet sorrow in packing away the boughs, yet also a gentle relief—a house breathing out the old to make room for the turning. The mantle feels bare without the sway of evergreen, but the air is cleaner now, scented only with the lingering trace of woodsmoke and the first dampness of approaching spring.
+
+Candlemas does not promise warmth. It only asks that we acknowledge the light we carry, and the quiet way it gathers us, room by room, as the year slowly, inevitably, inclines toward morning.

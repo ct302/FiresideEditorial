@@ -439,6 +439,19 @@
       "affiliateLabel": "Shop Knitting Yarn",
       "createdAt": "2026-12-21",
       "topic": "Knitting your first winter scarf"
+    },
+    {
+      "category": "Heritage",
+      "title": "The Midpoint Candle",
+      "slug": "the-midpoint-candle",
+      "description": "Candlemas turns the long winter's bend, and the light we carry home into the turning.",
+      "imageUrl": "/images/articles/the-midpoint-candle.png",
+      "imageAlt": "A single candle flame flickers on a windowsill above fresh snow, dusted with morning light.",
+      "ctaText": "Read the Ritual",
+      "affiliateUrl": "https://www.amazon.com/s?k=winter+candle+tradition&tag=YOUR-TAG-20",
+      "affiliateLabel": "Shop Candles",
+      "createdAt": "2026-12-23",
+      "topic": "Candlemas and the midpoint of winter"
     }
   ],
   "quote": {
