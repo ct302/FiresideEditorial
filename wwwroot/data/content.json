@@ -452,6 +452,19 @@
       "affiliateLabel": "Shop Candles",
       "createdAt": "2026-12-23",
       "topic": "Candlemas and the midpoint of winter"
+    },
+    {
+      "category": "Homestead",
+      "title": "The Winter Pantry: Preserves, Jars, and the Quiet Art of Keeping",
+      "slug": "the-winter-pantry-preserves-jars-and-the-quiet-art-of-keepin",
+      "description": "A nostalgic look at winter preserves, spiced nuts, and the quiet joy of keeping summer’s sweetness through the cold months.",
+      "imageUrl": "/images/articles/the-winter-pantry-preserves-jars-and-the-quiet-art-of-keepin.png",
+      "imageAlt": "Wooden shelves lined with jars of ruby jam, amber chutney, and bowls of spiced nuts beside a steaming teapot",
+      "ctaText": "Read the Ritual",
+      "affiliateUrl": "https://www.amazon.com/s?k=glass+preserving+jars&tag=YOUR-TAG-20",
+      "affiliateLabel": "Shop Preserving Jars",
+      "createdAt": "2026-12-25",
+      "topic": "A winter pantry: preserves, jams and spiced nuts"
     }
   ],
   "quote": {
